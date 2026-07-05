@@ -1,0 +1,52 @@
+STEP 1 : Create instance with the name of tomcat while create main we need to choose the "c7i-flexlarge" and network (edit)
+         inside that we want to Add "security group rule" in bellow [Source type : Anyware] & [Poet range : 8080] storage will be in 20gbi and save it
+STEP 2 : Connect it in the ec2-instance connect and go to new tab and search for "tomcat 9 download" in that browser bellow core:-|tar.gz (pgp, sha512)| 2nd opction 
+         to right click it and make copy the link and paste in the ec2-CLI interface of command as bellow on next step
+STEP 3 : wget https://dlcdn.apache.org/tomcat/tomcat-9/v9.0.119/bin/apache-tomcat-9.0.119.tar.gz
+         ls
+         tar -xzvf apache-tomcat-9.0.119.tar.gz   -----(un zipit)
+         ls
+STEP 4 : IT shoes the RED & BLUE type of name-drive to open the BLUE to copy and change the name of it as "apache" name 
+STEP 5 :  mv apache-tomcat-9.0.119 apache
+          ls
+         cd apache
+          ls
+         cd bin
+          ls
+         sudo yum install java-21 -y
+         bash startup.sh
+         sudo yum install locate
+         sudo updatedb
+          cd ..
+          cd ..
+         locate context.xml
+STEP 6 : After the command it gives 5 lines of path soo we need the 5th one soo copy the last one UP two ----META-INF/ and make it as cd paste the path to get IN
+         cd /home/ec2-user/apache/webapps/manager/META-INF/      
+         ls
+         cd context.xml
+         vi context.xml
+STEP 7 : In-side the context.xml make changes to press 'i' & Remove the <Values>----------------</values> line and esc butten to get save as [shift+:] and WQ to save
+         bash startup.sh
+         ls
+         cd ..
+         ls
+         cd ..
+         cd apache
+         ls
+         cd conf
+         ls
+         vi tomcat-users.xml
+STEP 8 : In-side the tomcat-user.xml make changes to press 'i' & in last code of it <Roles> opctions just copy the first 3 lines have to copy and bellow 
+         that aeromark of ---> bellow that paste it and change it as 
+   <role rolename="manager-gui"/>
+   <role rolename="manager-script"/>
+   <user username="tomcat" password="123" roles="manager-gui, manager-script"/>
+          Make esc butten and shift+: and make it comes in bellow of the script and WQ to save
+         cd bin
+         cd ..
+         cd bin
+         ls
+         bash startup.sh
+STEP 9 : Tomcat is started successfully
+        copy the public Ip-adress for the instance and paste in the new tab and " Admin name & Password " to fill it and make the tomcat interface will open 
+        manage apps inside the application to be deployed having in the tables
